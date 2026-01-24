@@ -2,7 +2,7 @@ import Formulario from "../components/loginForm";
 
 function LoginPage() {
   return (
-    <div className="login container">
+    <div className="login-container">
       <Formulario />
     </div>
   );

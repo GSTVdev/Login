@@ -1,19 +1,18 @@
 import { useState } from "react";
 import faserLogin from "../services/api";
+
 function Formulario() {
-  const [menssagem, setMenssagem] = useState("");
+  const [menssagen, setMenssagen] = useState("");
 
   function login(event) {
     event.preventDefault();
-
     const { usuario, senha } = event.target.elements;
 
-    const log = faserLogin(usuario.event, senha.event);
-
-    setMenssagem(
+    const log = faserLogin(usuario.value, senha.value);
+    setMenssagen(
       log
-        ? `Olá ${log.name} logado com sucesso`
-        : "Usuario ou senha incorreto! ",
+        ? `Olá ${log.name} logado com sucesso. Seu id ${log.id}`
+        : "Usuario ou senha incorreto...",
     );
   }
 
@@ -25,11 +24,12 @@ function Formulario() {
         <input name="usuario" type="text" id="usuario" placeholder="Usuario" />
         <input name="senha" type="password" id="senha" placeholder="Senha" />
 
-        <button type="submit">Enter</button>
+        <button type="submit"> Enter</button>
 
-        <p id="menssagem">{menssagem}</p>
+        <p id="menssagen">{menssagen}</p>
       </form>
     </div>
   );
 }
+
 export default Formulario;
